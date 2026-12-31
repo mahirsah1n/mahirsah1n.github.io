@@ -18,35 +18,25 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=League+Gothic&family=STIX+Two+Text:ital,wght@0,400..700;1,400..700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gloock&family=Hanken+Grotesk:wght@400..600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400..700;1,8..60,400..700&display=swap">
+<link rel="stylesheet" href="/site.css">
 <style>
 /* Blue ink is used for one thing only on this page: a name that signs. */
 :root {
-  --paper: #e3e8e5; --sheet: #f4f6f4; --ink: #14181a; --soft: #445054; --line: #adb8b4;
+  --paper: var(--plaster); --sheet: var(--light); --line: #cdb79d;
   --wet: #1d3fc0; --night: #191310; --night-ink: #ece1cd; --night-soft: #c0b199; --night-line: rgba(206,184,150,.32);
-  --gothic: "League Gothic", "DIN Condensed", "Arial Narrow", Impact, sans-serif;
-  --text: "STIX Two Text", "Times New Roman", Times, serif;
-  --app: ui-sans-serif, -apple-system, "Segoe UI", system-ui, sans-serif;
+  --gothic: var(--display); --text: var(--read); --app: var(--sans);
   --app-serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
-  color-scheme: light;
 }
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) { --paper: #151a1c; --sheet: #1f2629; --ink: #e4eae7; --soft: #aab5b6; --line: #3b474b; --wet: #96acff; color-scheme: dark; }
-}
-:root[data-theme="dark"] { --paper: #151a1c; --sheet: #1f2629; --ink: #e4eae7; --soft: #aab5b6; --line: #3b474b; --wet: #96acff; color-scheme: dark; }
 
-* { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; }
-body { margin: 0; background: var(--paper); color: var(--ink); font: 400 18px/1.62 var(--text); font-kerning: normal; overflow-wrap: break-word; overflow-x: clip; }
+body { overflow-x: clip; }
+.wrap { font: 400 20px/1.62 var(--text); }
 img { display: block; max-width: 100%; height: auto; }
 p { margin: 0 0 1.05em; }
-a { color: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
-a:hover { text-decoration-thickness: 2px; }
-:focus-visible { outline: 3px solid var(--wet); outline-offset: 3px; }
 figure { margin: 0; }
-figcaption { font-size: 15px; line-height: 1.5; color: var(--soft); margin-top: 12px; }
+figcaption { font: 400 15px/1.5 var(--app); color: var(--soft); margin-top: 12px; }
 
-.wrap { max-width: 1240px; margin: 0 auto; padding: 0 32px; }
+.wrap { max-width: 1760px; margin: 0 auto; padding: 0 var(--pad); }
 
 /* The frame of the 1883 Zarathustra title page: double rules that cross at the corners. */
 .frame { position: relative; }
@@ -54,22 +44,13 @@ figcaption { font-size: 15px; line-height: 1.5; color: var(--soft); margin-top: 
 .frame::before { inset: 0 -11px; border-block: 4px double var(--ink); }
 .frame::after { inset: -11px 0; border-inline: 4px double var(--ink); }
 
-.hero { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 52px; padding: 22px 0 0 11px; }
-.tp { container-type: inline-size; display: flex; align-items: center; justify-content: center; margin-bottom: 34px; }
-.tp .in { width: 100%; padding: 40px 6cqi 38px; text-align: center; }
-h1 { font: 400 clamp(44px, 18cqi, 104px)/.95 var(--gothic); margin: 0; letter-spacing: .004em; }
-h1 span { display: block; }
-.orn { width: 80px; height: 8px; margin: 26px auto 24px; display: block; }
-.orn path { stroke: var(--ink); stroke-width: 1; } .orn circle { fill: var(--ink); }
-.deck { font-size: 20px; line-height: 1.42; margin: 0 auto; max-width: 21em; text-wrap: balance; }
-.von { font-size: 16px; margin: 30px 0 0; }
-.name { font: 400 44px/1.05 var(--gothic); color: var(--wet); margin: 4px 0 8px; letter-spacing: .01em; }
-.who { font-size: 16px; line-height: 1.45; color: var(--soft); margin: 0 auto; max-width: 22em; text-wrap: balance; }
+.essay-top { padding: clamp(28px, 4vw, 60px) 0 0; margin: 0; }
+.bot { margin-top: clamp(32px, 4vw, 56px); }
 
 /* The bot, looking the way it looks on my laptop. */
 .bot { display: flex; flex-direction: column; }
-.win { position: relative; flex: 1; min-height: 540px; overflow: hidden; background: #120d0a; border-radius: 12px; }
-.win img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 82% 40%; filter: saturate(.82) contrast(1.04); }
+.win { position: relative; height: min(66svh, 620px); overflow: hidden; background: #120d0a; border-radius: 12px; }
+.win img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 82% 34%; filter: saturate(.82) contrast(1.04); }
 .wash { position: absolute; inset: 0; pointer-events: none; background:
   linear-gradient(104deg, rgba(18,13,10,.93) 0%, rgba(18,13,10,.74) 26%, rgba(20,15,11,.28) 50%, rgba(24,18,13,.1) 100%),
   linear-gradient(to bottom, rgba(18,13,10,.36) 0%, rgba(18,13,10,0) 24%, rgba(18,13,10,0) 62%, rgba(18,13,10,.8) 96%); }
@@ -78,16 +59,16 @@ h1 span { display: block; }
 .ui span { display: block; font: 400 14px/1.5 var(--app); color: var(--night-soft); max-width: 17em; margin-top: 8px; }
 .ui i { font: 400 16px/1.4 var(--app); color: var(--night-soft); border: 1px solid var(--night-line); border-radius: 9px; background: rgba(26,20,15,.78); padding: 13px 16px; }
 
-.body { max-width: 36rem; margin: 74px auto 0; position: relative; }
-.body h2, .src h2 { font: 400 clamp(38px, 5vw, 48px)/1 var(--gothic); margin: 78px 0 20px; letter-spacing: .006em; text-wrap: balance; }
-.body > h2:first-child { margin-top: 0; }
+.text { max-width: 37rem; margin: 84px auto 0; position: relative; }
+.text h2, .src h2 { font: 400 clamp(33px, 4vw, 46px)/1.05 var(--gothic); margin: 80px 0 20px; letter-spacing: -.012em; text-wrap: balance; }
+.text > h2:first-child { margin-top: 0; }
 
 .letter { margin: 28px 0 32px; padding: 22px 28px 24px; background: var(--sheet); box-shadow: 0 1px 0 var(--line); }
 .letter p { margin: 0; }
 .letter .when { font-size: 15px; color: var(--soft); margin-bottom: 12px; }
 .letter .txt { font-size: 21px; line-height: 1.45; text-wrap: pretty; }
 .letter .sig { margin-top: 14px; text-align: right; font-size: 19px; }
-.letter.signed .sig { font: 400 38px/1.05 var(--gothic); color: var(--wet); letter-spacing: .01em; }
+.letter.signed .sig { font: 400 32px/1.1 var(--gothic); color: var(--wet); }
 
 .answer { margin: 28px 0 32px; padding: 22px 28px 26px; background: var(--night); color: var(--night-ink); border-radius: 12px; }
 .answer p { margin: 0; }
@@ -97,7 +78,7 @@ h1 span { display: block; }
 .rows { margin: 30px 0 36px; }
 .rows table { width: 100%; border-collapse: collapse; }
 .rows tr { border-block: 1px solid var(--ink); }
-.rows th { font: 400 56px/.9 var(--gothic); text-align: left; vertical-align: top; padding: 16px 24px 14px 0; width: 1%; font-variant-numeric: tabular-nums; }
+.rows th { font: 400 40px/1 var(--gothic); text-align: left; vertical-align: top; padding: 16px 24px 14px 0; width: 1%; font-variant-numeric: tabular-nums; }
 .rows td { vertical-align: top; padding: 14px 0 16px; line-height: 1.45; }
 .rows td span { display: block; font-size: 15px; color: var(--soft); margin-bottom: 3px; }
 
@@ -125,15 +106,15 @@ h1 span { display: block; }
 .yn .pen { left: 21.5%; width: 56.5%; top: 27.4%; }
 .za .pen { left: 23.5%; width: 52.5%; top: 55.9%; }
 
-.law { font: 400 clamp(46px, 8.4vw, 80px)/1 var(--gothic); margin: 30px -40px 38px 0; text-wrap: balance; letter-spacing: .004em; }
+.law { font: 400 clamp(36px, 5.6vw, 62px)/1.04 var(--gothic); margin: 34px -40px 42px 0; text-wrap: balance; letter-spacing: -.018em; }
 
 .door { margin: 44px 11px 48px; padding: 38px 34px 24px; }
-.door h3 { font: 400 clamp(48px, 9vw, 68px)/1 var(--gothic); text-align: center; margin: 0 0 18px; letter-spacing: .02em; }
+.door h3 { font: 400 clamp(38px, 6.4vw, 56px)/1.05 var(--gothic); text-align: center; margin: 0 0 18px; letter-spacing: -.015em; }
 .door h3 + p { font-size: 22px; line-height: 1.4; text-align: center; text-wrap: balance; }
 
-.signed-by { font: 400 clamp(64px, 19vw, 196px)/.94 var(--gothic); color: var(--wet); margin: -6px 0 0 -.02em; white-space: nowrap; letter-spacing: .002em; }
+.signed-by { font: 400 clamp(50px, 11vw, 124px)/1 var(--gothic); color: var(--wet); margin: 10px 0 0; white-space: nowrap; letter-spacing: -.025em; }
 
-.src { max-width: 36rem; margin: 96px auto 0; padding: 0 0 80px; font-size: 16px; line-height: 1.55; }
+.src { max-width: 37rem; margin: 96px auto 0; padding: 0 0 80px; font-size: 16px; line-height: 1.55; }
 .src h2 { margin-top: 0; }
 .src ul { list-style: none; margin: 0; padding: 0; }
 .src li { margin: 0 0 12px; }
@@ -147,33 +128,28 @@ h1 span { display: block; }
   .side .scan { max-width: 300px; margin: 30px auto 34px; }
 }
 @media (max-width: 880px) {
-  .hero { grid-template-columns: minmax(0, 1fr); gap: 34px; padding: 18px 11px 0; }
-  .tp { margin-bottom: 0; } .tp .in { padding-block: 40px; }
-  .bot { margin: 0 -11px; } .win { min-height: 0; flex: none; aspect-ratio: 6 / 5; }
   .law { margin-right: 0; }
 }
 @media (max-width: 520px) {
-  body { font-size: 17px; }
-  .wrap { padding: 0 20px; }
-  .body { margin-top: 56px; } .body h2 { margin-top: 62px; }
+  .wrap { font-size: 18.5px; padding: 0 20px; }
+  .win { height: 62vw; }
+  .text { margin-top: 56px; } .text h2 { margin-top: 62px; }
   .letter, .answer, .panel { padding-inline: 20px; }
   .reveal { margin-inline: calc(50% - 50vw); } .reveal figcaption { padding: 0 20px; }
-  .rows th { font-size: 44px; padding-right: 16px; }
+  .rows th { font-size: 32px; padding-right: 16px; }
   .ui b { font-size: 24px; } .ui span { font-size: 13px; max-width: 12.5em; }
   .photo .ui i { padding: 8px 12px; font-size: 14px; }
   .door { padding: 32px 22px 14px; }
 }
 
-.home { display: flex; justify-content: flex-end; padding: 8px 0 0; }
-.home a { display: flex; align-items: center; min-height: 44px; font-size: 16px; color: var(--soft); }
 </style>
 </head>
 <body>
+<header class="top"><a class="me" href="/">Mahir Şahin</a><nav aria-label="Site"><a href="/#writing">Writing</a><a href="/#projects">Projects</a><a href="/cv.pdf">CV</a></nav></header>
 <div class="wrap">
-<nav class="home"><a href="/">All writing</a></nav>
 <article id="en" lang="en">
-<header class="hero"><div class="tp frame"><div class="in"><h1><span>The first </span><span>Nietzsche chatbot </span><span>was his sister. </span></h1><svg class="orn" viewBox="0 0 80 8" aria-hidden="true"><path d="M0 4H80"/><circle cx="35" cy="4" r="2"/><circle cx="40" cy="4" r="3"/><circle cx="45" cy="4" r="2"/></svg><p class="deck">She made him talk while he was still alive. When I built my own, she was already inside it.</p><p class="von">By</p><p class="name">Mahir Şahin</p><p class="who">The sentences were written by Claude, an AI.</p></div></div><figure class="bot"><div class="win" role="img" aria-label="Front page of the bot Ask Nietzsche: a photograph of Nietzsche from 1899 in the background, a box for questions at the bottom."><img src="img/bot-portrait.webp" width="1199" height="779" alt=""><div class="wash"></div><div class="ui" aria-hidden="true"><div><b>Ask Nietzsche</b><span>Grounded in his own texts, and aware of which decade he was writing in.</span></div><i>Ask him something…</i></div></div><figcaption>The bot’s front page. Keep the photograph in mind.</figcaption></figure></header>
-<div class="body">
+<header class="essay-top"><h1>The first Nietzsche chatbot was his sister.</h1><p class="deck">She made him talk while he was still alive. When I built my own, she was already inside it.</p><p class="by">By <b>Mahir Şahin</b>, 28 December 2026. The sentences were written by Claude, an AI.</p><figure class="bot"><div class="win" role="img" aria-label="Front page of the bot Ask Nietzsche: a photograph of Nietzsche from 1899 in the background, a box for questions at the bottom."><img style="view-transition-name: lead" src="img/bot-portrait.webp" width="1199" height="779" alt=""><div class="wash"></div><div class="ui" aria-hidden="true"><div><b>Ask Nietzsche</b><span>Grounded in his own texts, and aware of which decade he was writing in.</span></div><i>Ask him something…</i></div></div><figcaption>The bot’s front page. Keep the photograph in mind.</figcaption></figure></header>
+<div class="text">
 <h2>Visiting hours</h2>
 <p>For the last three years of his life you could still talk to Friedrich Nietzsche. You just had to go through his sister.</p>
 <p>Fritz Schumacher did it about a year before the end. He was a young architect with a drawing for a Nietzsche monument, and the sister had invited him to Weimar. When she got up to look in on her brother, she asked if he wanted to come along. He said no. He had the books in his head, and he was afraid of what the sickbed would do to them. He was sitting alone in the library when a servant came in. She had asked the patient whether he wanted to see a young friend, and he had said yes.</p>
@@ -263,7 +239,7 @@ h1 span { display: block; }
 <p>My bot will say anything, because nothing can happen to it. Nietzsche put his name to what he said. That was the brave part, and it’s the only part I couldn’t install.</p>
 <h2>The sign on the door</h2>
 <p>She stays. I’m not going to scrub her out, and I’m not going to make him break character. The mask can stay on inside. The name goes on the door, and since my page doesn’t have one, I’m hanging it here.</p>
-<div class="door frame"><h3>ASK NIETZSCHE</h3><p>He isn’t here. He died in 1900.</p><p>What answers you is Claude, a language model, working from fourteen texts that I picked. Almost a third of the passages went through his sister’s hands. At least five of the letters to her can’t be found among his letters in the critical edition. One page he wanted in was destroyed, and the machine has the page it was meant to replace. <em>Zarathustra</em>, the book where he shows how this is done, isn’t in there. I was going to get a clean copy.</p></div>
+<div class="door frame"><h3>Ask Nietzsche</h3><p>He isn’t here. He died in 1900.</p><p>What answers you is Claude, a language model, working from fourteen texts that I picked. Almost a third of the passages went through his sister’s hands. At least five of the letters to her can’t be found among his letters in the critical edition. One page he wanted in was destroyed, and the machine has the page it was meant to replace. <em>Zarathustra</em>, the book where he shows how this is done, isn’t in there. I was going to get a clean copy.</p></div>
 <p>This essay was made in much the same way. The life in it is mine, and so are the decisions, and I threw the first version out. The sentences are Claude’s. It says so right under the title. If that had slipped your mind by the time you got to the judge, now you know how he felt.</p>
 <p>Claude can write a sentence, but it can’t answer for one. I can. I’ve read every line of this. If one of them is wrong, don’t blame the machine, and leave Nietzsche out of it.</p>
 <p>You’ve been talking to</p>
@@ -271,6 +247,7 @@ h1 span { display: block; }
 </div>
 <footer class="src"><h2>Sources</h2><ul><li>Schumacher’s visit and the funeral: Fritz Schumacher’s memoirs, in <em>Conversations with Nietzsche</em>, ed. Sander L. Gilman (Oxford, 1987), no. 81.</li><li>The sweet letter and the October letter: <em>Selected Letters of Friedrich Nietzsche</em>, ed. Oscar Levy, trans. Anthony M. Ludovici (1921), which is also what the bot uses. The draft: <a href='http://www.nietzschesource.org/#eKGWB/BVN-1887,968'>critical edition, 1887, no. 968</a>.</li><li>The forged letters and what Schlechta found: <a href='https://www.walterkaufmann.com/articles/1958_Review_Schlechta_and_Lea.pdf'>Walter Kaufmann’s 1958 review</a>.</li><li><em>Ecce Homo</em>’s years in the drawer and the two stories about the October letter: <a href='https://www.uma.es/nietzsche-seden/materiales/Ecce%20homo%20en%20el%20Archivo%20Nietzsche.pdf'>Antonio Morillas, Historia de una ocultación</a>. The printer and the telegrams: <a href='http://www.nietzschesource.org/#eKGWB/BVN-1888,1142'>no. 1142</a>, <a href='http://www.nietzschesource.org/#eKGWB/BVN-1888,1201'>no. 1201</a>, <a href='http://www.nietzschesource.org/#eKGWB/BVN-1889,1237'>no. 1237</a>.</li><li>Quotations from <em>Ecce Homo</em>: <a href='http://www.nietzschesource.org/#eKGWB/EH-Vorwort-1'>Preface 1</a>, <a href='http://www.nietzschesource.org/#eKGWB/EH-Weise-3'>Why I Am So Wise 3</a>, <a href='http://www.nietzschesource.org/#eKGWB/EH-Schicksal-3'>Why I Am a Destiny 3</a>. The destroyed page: <a href='https://vishvasa.github.io/english/prose/nietzsche/ecce_homo/16_NOTES/'>notes to the edition</a>.</li><li>The line about solitude: <a href='https://www.gutenberg.org/cache/epub/1998/pg1998.txt'><em>Thus Spoke Zarathustra</em></a>, first book, seventeenth speech.</li><li>Photograph: <a href='https://commons.wikimedia.org/wiki/File:Nietzsche_Olde_05.JPG'>Hans Olde, Wikimedia Commons</a>. Title page of 1883: <a href='https://commons.wikimedia.org/wiki/File:Also_sprach_Zarathustra.GIF'>Wikimedia Commons</a>. Title page of 1912: <a href='https://archive.org/details/youngnietzsche00fr'>Internet Archive</a>.</li><li>The court: <a href='https://www.courtlistener.com/opinion/10988169/state-v-horcasitas/'>State v. Horcasitas</a>, Arizona Court of Appeals, 30 September 2026. Stacey Wales in her own words: <a href='https://www.opb.org/article/2025/05/07/ai-used-to-make-video-of-deceased-victim-deliver-impact-statement-in-court/'>NPR and OPB</a>, <a href='https://www.404media.co/her-ai-generated-video-swayed-the-judge-the-court-said-it-carried-undue-emotional-weight/'>404 Media</a>. The petition to the Arizona Supreme Court: <a href='https://facesinthefootnotes.com/2026/12/04/christopher-pelkey-ai-video-arizona-supreme-court-november-2026-filings/'>Faces in the Footnotes</a>.</li><li>Products that answer for the dead: <a href='https://theconversation.com/how-grief-became-a-subscription-service-287412'>The Conversation</a>.</li><li>Elisabeth Förster-Nietzsche, the archive and Hitler: <a href='https://www.neh.gov/humanities/2012/julyaugust/feature/nietzsche-dead'>Humanities</a>, <a href='https://publikationen.klassik-stiftung.de/servlets/MCRFileNodeServlet/ksw_derivate_00001053/KSW_Broschuere_2024_Nietzsche-NS_e.pdf'>Klassik Stiftung Weimar</a>.</li><li>When Zarathustra lived is <a href='https://en.wikipedia.org/wiki/Zoroaster'>disputed</a>. Even by the latest estimate he had been dead for more than two thousand years by 1883.</li><li>The bot’s numbers come from its own database and logs, December 2026. Passages from the biography: his father 5/6, the childhood home 6/6, his school years 6/8, his love of music 6/6, his family’s expectations 4/6.</li><li>Translations from the German are Claude’s, except in the two letters taken from Levy’s edition.</li></ul></footer></article>
 </div>
+<footer class="end"><p>Mahir Şahin</p><nav aria-label="Elsewhere"><a href="https://github.com/mahirsah1n">GitHub</a><a href="https://x.com/mahirsah1n">X</a><a href="https://www.linkedin.com/in/mahirsah1n">LinkedIn</a></nav></footer>
 <script>
 (function () {
   // The photograph: starts as the bot shows it, turns over, then opens up.
