@@ -1,0 +1,58 @@
+<p class="repo-name"><b>staff-management-system</b> <span>Private</span></p>
+<div class="repo">
+<ul class="files" aria-label="Folders">
+<li><b>billing/</b><span>invoices, collections and what each centre still owes</span></li>
+<li><b>documents/</b><span>one bundle of papers per health centre</span></li>
+<li><b>imports/</b><span>the opening import from the old spreadsheets</span></li>
+<li><b>leaves/</b><span>leave ledger, yearly entitlement, substitute days</span></li>
+<li><b>org/</b><span>companies, health centres, contracts and prices</span></li>
+<li><b>payroll/</b><span>payslip parsing, salary lines, bank files</span></li>
+<li><b>people/</b><span>people, jobs, hiring, leaving and transfers</span></li>
+<li><b>portal/</b><span>the Turkish interface: monthly checklist and help</span></li>
+<li><b>ops/</b><span>installer, updates and rollback</span></li>
+<li><b>tests/</b><span>190 tests, all on made-up data</span></li>
+</ul>
+<div class="langs" role="img" aria-label="Languages: Python 91.3 percent, HTML 7.7 percent, CSS and scripts 1 percent"><i style="flex:91.3"></i><i style="flex:7.7"></i><i style="flex:1"></i></div>
+<p class="langs-key"><span>Python 91.3%</span><span>HTML 7.7%</span><span>CSS and scripts 1%</span></p>
+</div>
+
+<article class="readme">
+<h2>The problem</h2>
+<p>A family business places about 150 people in 69 family health centres. Every month it has to work out each person's pay, send every centre the right papers, pay salaries through two banks, collect from each centre and keep track of leave. This used to run on spreadsheets, a paper notebook and WhatsApp, and it took two people about two working days a week. Now they use this program.</p>
+<p>Splitting the papers was the worst part. Each centre must get only its own staff's payslips. By hand that took about three days a month, and one mistake sends somebody's personal data to the wrong place.</p>
+
+<h2>What it does</h2>
+<figure class="shot"><img src="img/home.webp" width="2160" height="1400" alt="The home page: a numbered list of this month's tasks, some ticked, each with a button."><figcaption><b>Monthly checklist.</b> The home page lists what has to be done this month and shows what is finished.</figcaption></figure>
+<div class="shots">
+<figure class="shot"><img src="img/bundles.webp" width="2160" height="1400" loading="lazy" alt="The document page, with upload boxes for invoices and service lists."><figcaption><b>Document bundles.</b> Payslips, service lists and invoices are sorted into one bundle per health centre. A person approves each bundle.</figcaption></figure>
+<figure class="shot"><img src="img/collections.webp" width="2160" height="1400" loading="lazy" alt="The collections page: a table of health centres with invoice amounts and what is still owed."><figcaption><b>Collections.</b> What was invoiced, what came in and what each centre still owes.</figcaption></figure>
+<figure class="shot"><img src="img/help.webp" width="2160" height="1400" loading="lazy" alt="The help page, with a search for the Turkish word for substitute and step by step answers."><figcaption><b>Help.</b> "What do you want to do?" searches 70 step by step answers. It works offline and uses no AI.</figcaption></figure>
+</div>
+<p class="aside">The interface is in Turkish because the two people who use it are Turkish. Everything in these pictures is made-up demo data.</p>
+
+<h2>How it fits together</h2>
+<div class="flow">
+<div class="flow-head"><span>What comes in</span><span>The Django app</span><span>What goes out</span></div>
+<div class="lane"><p>Payslip PDFs from the accountant</p><p><b>payroll</b>reads each payslip and matches it to a person by ID number, never by name</p><p>One folder per health centre, ready to e-mail</p></div>
+<div class="lane"><p>Social security service lists</p><p><b>documents</b>builds the bundle for each centre</p><p>The same folder</p></div>
+<div class="lane"><p>E-invoice PDFs</p><p><b>billing</b>finds the buyer and updates what is owed</p><p>The same folder, and what each centre owes</p></div>
+<div class="lane"><p>Bank payment files</p><p><b>payroll</b>works out salaries and severance</p><p>Payment lists for each bank, and an Excel file for the accountant</p></div>
+<div class="lane"><p>Leave and substitutes, typed in</p><p><b>leaves</b>keeps a ledger of days, not a single balance</p><p>Substitute pay, added to the salary</p></div>
+<p class="flow-foot">Everything is stored in one SQLite database. ID numbers, bank details and stored PDFs are encrypted, and so are the backups.</p>
+</div>
+
+<h2>What was hard</h2>
+<h3>Two jobs at the same time</h3>
+<p>SQLite cannot check that two date ranges do not overlap, so I used database triggers. Then I learned that Django rebuilds a table when a migration changes it, and that silently deletes its triggers. A test now checks that every trigger is still there after all migrations have run.</p>
+<h3>Laws change, so they are not in the code</h3>
+<p>The minimum wage, the weekly hours and the severance ceiling live in a table with dates, a source and the name of whoever checked them. Every calculation uses the value that was valid on its own date and keeps a copy of what it used.</p>
+<h3>Names are not identifiers</h3>
+<p>People share names, and Turkish letters change from one system to the next. Payslips are matched by ID number. Some bank files only have names, and when two people still fit, the program asks instead of guessing.</p>
+
+<h2>Privacy</h2>
+<p>The data belongs to real employees, so privacy shaped the design from the start. The program does not collect health, education or marital status. It proposes amounts and a person approves them; nothing goes to a bank by itself. Real data never enters the repository: a scanner rejects any file with a valid ID or bank account number, and the tests make up their own.</p>
+
+<h2>How it was built</h2>
+<p>I designed the project and made its decisions: scope, data model, privacy rules and every calculation rule. I collected the requirements from the two people who use it. I built it with Claude Code, which wrote much of the code while I reviewed it, tested it and settled each open question. The reasons are written down in 53 decision records.</p>
+<p class="stack">Python 3.13, Django 5.2, SQLite, Waitress, pdfplumber, openpyxl, pytest, GitHub Actions on macOS and Windows.</p>
+</article>
