@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The First Nietzsche Chatbot Was His Sister</title>
+<meta name="description" content="She made him talk while he was still alive. When I built my own, she was already inside it.">
+<meta name="author" content="Mahir Şahin">
+<link rel="canonical" href="https://mahirsah1n.github.io/first-nietzsche-chatbot/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="The First Nietzsche Chatbot Was His Sister">
+<meta property="og:description" content="She made him talk while he was still alive. When I built my own, she was already inside it.">
+<meta property="og:url" content="https://mahirsah1n.github.io/first-nietzsche-chatbot/">
+<meta property="og:image" content="https://mahirsah1n.github.io/first-nietzsche-chatbot/cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Photograph of the sick Nietzsche from 1899. A white outline marks the part a chatbot shows; his sister sits outside it.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=League+Gothic&family=STIX+Two+Text:ital,wght@0,400..700;1,400..700&display=swap">
+<style>
+/* Blue ink is used for one thing only on this page: a name that signs. */
+:root {
+  --paper: #e3e8e5; --sheet: #f4f6f4; --ink: #14181a; --soft: #445054; --line: #adb8b4;
+  --wet: #1d3fc0; --night: #191310; --night-ink: #ece1cd; --night-soft: #c0b199; --night-line: rgba(206,184,150,.32);
+  --gothic: "League Gothic", "DIN Condensed", "Arial Narrow", Impact, sans-serif;
+  --text: "STIX Two Text", "Times New Roman", Times, serif;
+  --app: ui-sans-serif, -apple-system, "Segoe UI", system-ui, sans-serif;
+  --app-serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { --paper: #151a1c; --sheet: #1f2629; --ink: #e4eae7; --soft: #aab5b6; --line: #3b474b; --wet: #96acff; color-scheme: dark; }
+}
+:root[data-theme="dark"] { --paper: #151a1c; --sheet: #1f2629; --ink: #e4eae7; --soft: #aab5b6; --line: #3b474b; --wet: #96acff; color-scheme: dark; }
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 400 18px/1.62 var(--text); font-kerning: normal; overflow-wrap: break-word; overflow-x: clip; }
+img { display: block; max-width: 100%; height: auto; }
+p { margin: 0 0 1.05em; }
+a { color: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 3px solid var(--wet); outline-offset: 3px; }
+figure { margin: 0; }
+figcaption { font-size: 15px; line-height: 1.5; color: var(--soft); margin-top: 12px; }
+
+.wrap { max-width: 1240px; margin: 0 auto; padding: 0 32px; }
+
+/* The frame of the 1883 Zarathustra title page: double rules that cross at the corners. */
+.frame { position: relative; }
+.frame::before, .frame::after { content: ""; position: absolute; pointer-events: none; }
+.frame::before { inset: 0 -11px; border-block: 4px double var(--ink); }
+.frame::after { inset: -11px 0; border-inline: 4px double var(--ink); }
+
+.hero { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 52px; padding: 22px 0 0 11px; }
+.tp { container-type: inline-size; display: flex; align-items: center; justify-content: center; margin-bottom: 34px; }
+.tp .in { width: 100%; padding: 40px 6cqi 38px; text-align: center; }
+h1 { font: 400 clamp(44px, 18cqi, 104px)/.95 var(--gothic); margin: 0; letter-spacing: .004em; }
+h1 span { display: block; }
+.orn { width: 80px; height: 8px; margin: 26px auto 24px; display: block; }
+.orn path { stroke: var(--ink); stroke-width: 1; } .orn circle { fill: var(--ink); }
+.deck { font-size: 20px; line-height: 1.42; margin: 0 auto; max-width: 21em; text-wrap: balance; }
+.von { font-size: 16px; margin: 30px 0 0; }
+.name { font: 400 44px/1.05 var(--gothic); color: var(--wet); margin: 4px 0 8px; letter-spacing: .01em; }
+.who { font-size: 16px; line-height: 1.45; color: var(--soft); margin: 0 auto; max-width: 22em; text-wrap: balance; }
+
+/* The bot, looking the way it looks on my laptop. */
+.bot { display: flex; flex-direction: column; }
+.win { position: relative; flex: 1; min-height: 540px; overflow: hidden; background: #120d0a; border-radius: 12px; }
+.win img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 82% 40%; filter: saturate(.82) contrast(1.04); }
+.wash { position: absolute; inset: 0; pointer-events: none; background:
+  linear-gradient(104deg, rgba(18,13,10,.93) 0%, rgba(18,13,10,.74) 26%, rgba(20,15,11,.28) 50%, rgba(24,18,13,.1) 100%),
+  linear-gradient(to bottom, rgba(18,13,10,.36) 0%, rgba(18,13,10,0) 24%, rgba(18,13,10,0) 62%, rgba(18,13,10,.8) 96%); }
+.ui { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: space-between; padding: clamp(18px, 4.6%, 30px); color: var(--night-ink); pointer-events: none; }
+.ui b { display: block; font: 600 30px/1.15 var(--app-serif); letter-spacing: -.012em; color: #f4ecdc; }
+.ui span { display: block; font: 400 14px/1.5 var(--app); color: var(--night-soft); max-width: 17em; margin-top: 8px; }
+.ui i { font: 400 16px/1.4 var(--app); color: var(--night-soft); border: 1px solid var(--night-line); border-radius: 9px; background: rgba(26,20,15,.78); padding: 13px 16px; }
+
+.body { max-width: 36rem; margin: 74px auto 0; position: relative; }
+.body h2, .src h2 { font: 400 clamp(38px, 5vw, 48px)/1 var(--gothic); margin: 78px 0 20px; letter-spacing: .006em; text-wrap: balance; }
+.body > h2:first-child { margin-top: 0; }
+
+.letter { margin: 28px 0 32px; padding: 22px 28px 24px; background: var(--sheet); box-shadow: 0 1px 0 var(--line); }
+.letter p { margin: 0; }
+.letter .when { font-size: 15px; color: var(--soft); margin-bottom: 12px; }
+.letter .txt { font-size: 21px; line-height: 1.45; text-wrap: pretty; }
+.letter .sig { margin-top: 14px; text-align: right; font-size: 19px; }
+.letter.signed .sig { font: 400 38px/1.05 var(--gothic); color: var(--wet); letter-spacing: .01em; }
+
+.answer { margin: 28px 0 32px; padding: 22px 28px 26px; background: var(--night); color: var(--night-ink); border-radius: 12px; }
+.answer p { margin: 0; }
+.answer .q { font: 400 15px/1.5 var(--app); color: var(--night-soft); margin-bottom: 12px; }
+.answer .a { font: 400 19px/1.6 var(--app-serif); }
+
+.rows { margin: 30px 0 36px; }
+.rows table { width: 100%; border-collapse: collapse; }
+.rows tr { border-block: 1px solid var(--ink); }
+.rows th { font: 400 56px/.9 var(--gothic); text-align: left; vertical-align: top; padding: 16px 24px 14px 0; width: 1%; font-variant-numeric: tabular-nums; }
+.rows td { vertical-align: top; padding: 14px 0 16px; line-height: 1.45; }
+.rows td span { display: block; font-size: 15px; color: var(--soft); margin-bottom: 3px; }
+
+.reveal { margin: 44px calc(50% - min(50vw - 32px, 540px)) 54px; }
+.photo { position: relative; overflow: hidden; aspect-ratio: 1638 / 1266; background: #100e0d; }
+.photo img { position: absolute; inset: 0; width: 100%; height: 100%; transform-origin: 0 0; }
+.photo .wash, .photo .ui { opacity: 0; }
+.crop { position: absolute; left: 6.23%; top: 17.4%; width: 50.8%; height: 42.7%; border: 2px solid #fff; box-shadow: 0 0 0 1px rgba(0,0,0,.55), inset 0 0 0 1px rgba(0,0,0,.55); }
+.reveal figcaption { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 4px 28px; }
+.reveal figcaption span { max-width: 38em; flex: 1 1 18em; }
+.again { font: inherit; color: var(--ink); min-height: 44px; margin-top: -10px; padding: 0; border: 0; background: none; text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
+
+.flag { margin: 28px 0 36px; }
+.panel { background: var(--night); color: var(--night-soft); border-radius: 12px; padding: 20px 26px 24px; font: 400 14px/1.5 var(--app); }
+.panel .sum { display: block; margin-bottom: 12px; }
+.panel .ttl { font-weight: 600; color: var(--night-ink); margin-right: 6px; }
+.panel .yr { margin-right: 6px; }
+.panel .chip { display: inline-block; font-size: 13px; line-height: 1.35; border: 1px solid #a2937d; color: #b8a991; border-radius: 3px; padding: 1px 6px; }
+.panel .tip { display: table; margin: 8px 0 0 auto; font-size: 13px; background: #efe9de; color: #1c1713; padding: 3px 9px; border-radius: 3px; }
+
+.scan { width: 100%; }
+.pg { position: relative; background: #f4f6f4; box-shadow: 0 1px 2px rgba(0,0,0,.28); }
+.pen { position: absolute; height: 8px; overflow: visible; }
+.pen path { fill: none; stroke: #1d3fc0; stroke-width: 3; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+.yn .pen { left: 21.5%; width: 56.5%; top: 27.4%; }
+.za .pen { left: 23.5%; width: 52.5%; top: 55.9%; }
+
+.law { font: 400 clamp(46px, 8.4vw, 80px)/1 var(--gothic); margin: 30px -40px 38px 0; text-wrap: balance; letter-spacing: .004em; }
+
+.door { margin: 44px 11px 48px; padding: 38px 34px 24px; }
+.door h3 { font: 400 clamp(48px, 9vw, 68px)/1 var(--gothic); text-align: center; margin: 0 0 18px; letter-spacing: .02em; }
+.door h3 + p { font-size: 22px; line-height: 1.4; text-align: center; text-wrap: balance; }
+
+.signed-by { font: 400 clamp(64px, 19vw, 196px)/.94 var(--gothic); color: var(--wet); margin: -6px 0 0 -.02em; white-space: nowrap; letter-spacing: .002em; }
+
+.src { max-width: 36rem; margin: 96px auto 0; padding: 0 0 80px; font-size: 16px; line-height: 1.55; }
+.src h2 { margin-top: 0; }
+.src ul { list-style: none; margin: 0; padding: 0; }
+.src li { margin: 0 0 12px; }
+
+@media (min-width: 1180px) {
+  .beside { position: relative; }
+  .side { position: absolute; left: calc(100% + 48px); top: 6px; bottom: 0; width: 262px; }
+  .side .scan { position: sticky; top: 28px; }
+}
+@media (max-width: 1179px) {
+  .side .scan { max-width: 300px; margin: 30px auto 34px; }
+}
+@media (max-width: 880px) {
+  .hero { grid-template-columns: minmax(0, 1fr); gap: 34px; padding: 18px 11px 0; }
+  .tp { margin-bottom: 0; } .tp .in { padding-block: 40px; }
+  .bot { margin: 0 -11px; } .win { min-height: 0; flex: none; aspect-ratio: 6 / 5; }
+  .law { margin-right: 0; }
+}
+@media (max-width: 520px) {
+  body { font-size: 17px; }
+  .wrap { padding: 0 20px; }
+  .body { margin-top: 56px; } .body h2 { margin-top: 62px; }
+  .letter, .answer, .panel { padding-inline: 20px; }
+  .reveal { margin-inline: calc(50% - 50vw); } .reveal figcaption { padding: 0 20px; }
+  .rows th { font-size: 44px; padding-right: 16px; }
+  .ui b { font-size: 24px; } .ui span { font-size: 13px; max-width: 12.5em; }
+  .photo .ui i { padding: 8px 12px; font-size: 14px; }
+  .door { padding: 32px 22px 14px; }
+}
+
+.home { display: flex; justify-content: flex-end; padding: 8px 0 0; }
+.home a { display: flex; align-items: center; min-height: 44px; font-size: 16px; color: var(--soft); }
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav class="home"><a href="/">All writing</a></nav>
+<article id="en" lang="en">
+<header class="hero"><div class="tp frame"><div class="in"><h1><span>The first </span><span>Nietzsche chatbot </span><span>was his sister. </span></h1><svg class="orn" viewBox="0 0 80 8" aria-hidden="true"><path d="M0 4H80"/><circle cx="35" cy="4" r="2"/><circle cx="40" cy="4" r="3"/><circle cx="45" cy="4" r="2"/></svg><p class="deck">She made him talk while he was still alive. When I built my own, she was already inside it.</p><p class="von">By</p><p class="name">Mahir Şahin</p><p class="who">The sentences were written by Claude, an AI.</p></div></div><figure class="bot"><div class="win" role="img" aria-label="Front page of the bot Ask Nietzsche: a photograph of Nietzsche from 1899 in the background, a box for questions at the bottom."><img src="img/bot-portrait.webp" width="1199" height="779" alt=""><div class="wash"></div><div class="ui" aria-hidden="true"><div><b>Ask Nietzsche</b><span>Grounded in his own texts, and aware of which decade he was writing in.</span></div><i>Ask him something…</i></div></div><figcaption>The bot’s front page. Keep the photograph in mind.</figcaption></figure></header>
+<div class="body">
+<h2>Visiting hours</h2>
+<p>For the last three years of his life you could still talk to Friedrich Nietzsche. You just had to go through his sister.</p>
+<p>Fritz Schumacher did it about a year before the end. He was a young architect with a drawing for a Nietzsche monument, and the sister had invited him to Weimar. When she got up to look in on her brother, she asked if he wanted to come along. He said no. He had the books in his head, and he was afraid of what the sickbed would do to them. He was sitting alone in the library when a servant came in. She had asked the patient whether he wanted to see a young friend, and he had said yes.</p>
+<p>So up he went. Nietzsche lay half upright in bed, with his pale hands on the blanket. He had lost his mind ten years earlier. The sister sat down on the bed with her guest and got a conversation going, and every so often she turned a piece of it toward the pillow, cut so that it only needed a yes or a no. As far as anyone could tell, those were the two answers he had left. She did the rest.</p>
+<p>When the visitor got up to leave, the patient shook his hand. Schumacher went down the stairs with a deep calm in him, and decades later he still wrote that nobody who saw that picture could have believed the mind was gone.</p>
+<p>I study computer science. We would call that a good demo.</p>
+<p>I have one of my own. It’s a page called Ask Nietzsche. You type a question and he answers, in the first person, out of his books, for as long as you like. It runs on my laptop, and so far the only person it has fooled is me. He’s in much better form there than he was that afternoon in Weimar. But there’s one question you should ask after either visit, on your way down the stairs.</p>
+<p>Who was I just talking to?</p>
+<p>The answer is two words long. It’s at the bottom of this essay.</p>
+<h2>The sewing box</h2>
+<p>Schumacher came back a year later, for the funeral. The open coffin stood in the library, and a historian from Berlin had brought a speech. It was a thick manuscript and he had trouble holding it, so they built him a lectern out of the sister’s sewing box, and he read, and he didn’t stop. If the dead man had come back to life, Schumacher wrote, he would have thrown the speaker out of the window.</p>
+<p>After that the patient couldn’t even say yes or no. It didn’t slow her down.</p>
+<p>Elisabeth Förster-Nietzsche had the papers, the rights, and an archive on the ground floor of that house. In 1909 she brought out his letters to her and their mother. One of the letters that came to us through her is dated 25 January 1888:</p>
+<blockquote class="letter"><p class="when">25 January 1888. It came to us through his sister.</p><p class="txt">For a philosopher, a sister is an excellent philanthropic institution, particularly when she is bright, brave, and loving.</p><p class="sig">your Nietzsche</p></blockquote>
+<p>And this is from the draft of a letter to her that he wrote about four weeks earlier:</p>
+<blockquote class="letter"><p class="when">End of December 1887. Draft of a letter to his sister.</p><p class="txt">I now think about sisters roughly what Schopenhauer thought: they are superfluous, they make mischief.</p></blockquote>
+<p>She had married an anti-Semitic agitator, and in that draft he says he now has to fight tooth and nail against being mistaken for one. He calls her “my former sister.”</p>
+<p>The draft is in the critical edition of his letters, the one scholars use. The sweet one isn’t.</p>
+<p>How she worked has been known since the 1950s, when an editor named Karl Schlechta published what he had found. She didn’t really invent letters. She took ones he had written to other people, mostly to their mother, and printed them as letters to herself. On his drafts Schlechta found greetings and signatures rubbed out, and “Dear Mother” changed into “Dear Sister.” A few letters were sewn together from scraps of others. He listed thirty-two with no original behind them, only her copy or her version.</p>
+<p>That’s why they passed for decades. They sounded like him because they mostly were him: his own sentences, in a new order, with his name at the bottom.</p>
+<p>My field has a term for this. It’s called retrieval-augmented generation. A search finds the passages that fit, and something with a good ear stitches them into one smooth answer. My page does it with a database. She had a sewing box.</p>
+<p>The uglier part of her story is well known: the book put together from his notebooks, Hitler in the archive, Hitler at her funeral. The letters are a smaller crime and a stranger one. She had a man who had called himself dynamite and who could no longer contradict her. She could have made him say anything. She made him say he was proud of having brought her up, and that the best thing of all would be to have his good old Lama back. Lama was his pet name for her.</p>
+<p>Some of his real letters to her are warm. They can’t have been warm enough. She forged a brother who loved her.</p>
+<h2>The drawer</h2>
+<p>Her most useful letter is dated October 1888. He is writing a look back at his life, he tells her, for himself alone. No one shall read it, “save a certain good Lama.” He is going to bury the manuscript, and when everyone has turned to ashes it can rise again.</p>
+<p>The book was <em>Ecce Homo</em>, his autobiography, and in the letters we can trust he tells one friend after another about it. In the middle of November he writes that it is already with the printer. On 20 December he wires the publisher: “Ecce forward.” On 2 January, again: “Forward with Ecce!” Within days his mind was gone. His friends thought it wiser to wait, and in 1893 the manuscript ended up with her.</p>
+<p>The editors of the critical edition consider the October letter her forgery. There is no original, and she explained why not, twice. On her copy she noted that it had been burned in 1896, at their mother’s wish. To the man who was bringing out the book in 1908 she wrote that she had handed it to somebody in 1898 and forgotten about it. By then, according to her first story, it had been ash for two years.</p>
+<p>It did its job all the same. For fifteen years she kept the book in her archive and quoted from it when it suited her. And when she had to explain why nobody else could read it, she had it from the author in writing.</p>
+<p>So what was in the drawer? On the first page he says that he has a duty which goes against his pride, and that is to tell people who he is. “Hear me!” he writes. “Above all, do not mistake me for someone else!”</p>
+<p>There had been another page. In his last days of work he sent the printer a new version of one section. “When I look for my deepest opposite,” it says, “for an incalculable meanness of instinct, I always find my mother and my sister.” He taught that you should be able to want your life again, the same life, over and over, for ever. The deepest objection to that thought, he admits here, “is always my mother and my sister.”</p>
+<p>A friend sent that page to the two people it was about. They destroyed it. But he had copied it out first, and the copy turned up in 1969.</p>
+<p>So that was the first release. It had his sentences and his name, and a hole exactly where he says what he thinks of the person running it.</p>
+<h2>Ask Nietzsche</h2>
+<p>In high school I knew everybody, until I fell out with a friend and everybody took his side. After that I sat in the last row and read through every lesson. The line that got me was about exactly that. One day, it said, solitude will make you tired. I don’t know where I picked it up, but it’s from <em>Thus Spoke Zarathustra</em>, and I’ve read most of his books since.</p>
+<p>Most people take him for a Nazi, or a nihilist, a man who had given up on life. Friends I love do, and it makes me angry. If all that came out was one more shallow chatbot, it was better not to build one at all. I built one anyway, because I wanted that voice around: someone who says what he thinks and isn’t afraid.</p>
+<p>It took ten days in September, with Claude. Fourteen texts went in. The instructions begin “You are Friedrich Nietzsche,” and a few lines down they say “never call yourself an AI.” I knew that line was in there, and I’d leave it in. I don’t want a lecture about Nietzsche. I want to talk to him, or to get as close to that as anyone still can. An actor doesn’t stop in the middle of <em>Hamlet</em> to show you his ID.</p>
+<p>What got me was when it disagreed with me. No cushioning, it just told me I was wrong, and for a moment there was somebody there. By now it has taken the place of the books. I still open the pages I underlined. But when I want to know what he would say, I ask the page.</p>
+<h2>Row 3533</h2>
+<p>This December I had Claude go through the bot and find out where the answers come from. It found her.</p>
+<p>The bot can draw on 2,912 passages. Almost a third of them, 933, come from two books that went through her hands, and those are the two biggest books in there. One is <em>The Will to Power</em>, which her archive put together from his notebooks. The other is a biography of him that she wrote herself. The preface promises “the authentic facts.”</p>
+<p>We asked him five questions about his childhood. The bot fetched 32 passages to answer them, and 27 were from her biography. For “What was your childhood home like?” it was six out of six. This is from his answer:</p>
+<blockquote class="answer"><p class="q">What was your childhood home like?</p><p class="a">My sister has published a sweeter version. Read it and you will meet a plump, rosy, decorous child who walks home through a downpour, soaked, because the school rules forbid running. That is true. It is also a diagnosis.</p></blockquote>
+<p><em>That is true.</em> The rain is her story. She tells it, and he swears to it in his own voice. She worked on that for forty years. My page did it on the first try.</p>
+<p>The October letter is in there too. In my database it’s row 3533: “No one shall read it, save a certain good Lama.” Row 3534 is the real letter to a friend from two weeks later, the one that says the manuscript has already gone to the printer. The forgery and the letter that gives it away are next-door neighbours. Both are filed under his name, and nothing in my code minds.</p>
+<figure class="rows"><table><tr><th scope="row">3533</th><td><span>To his sister, end of October 1888</span>“No one shall read it, save a certain good Lama”</td></tr><tr><th scope="row">3534</th><td><span>To Peter Gast, 13 November 1888</span>“The manuscript in question has already performed the crab-march to the printers.”</td></tr></table><figcaption>Two neighbouring rows in the bot’s database. Both are filed under <em>Selected Letters of Friedrich Nietzsche</em>.</figcaption></figure>
+<p>Then there’s the picture. The portrait behind the chat box is a real photograph, taken in Weimar in the summer of 1899, and it has been flipped and cropped. In the full frame you can see a small table, and under it a glass of water and a little box. (It could be the sewing box. I can’t prove it.) On the other side of the table sits a woman in a dark dress. You can hardly see her face, because she is looking at him.</p>
+<p>She has been on my front page since the day I put the picture there. She was just outside the frame.</p>
+<figure class="reveal"><div class="photo"><img src="img/olde-1899.webp" width="1638" height="1266" alt="Black and white photograph: Nietzsche lies propped on a pillow, and his sister, seated on the other side of a small table, looks at him."><span class="crop"></span><div class="wash"></div><div class="ui" aria-hidden="true"><div><b>Ask Nietzsche</b><span>Grounded in his own texts, and aware of which decade he was writing in.</span></div><i>Ask him something…</i></div></div><figcaption><span>Photograph by Hans Olde, Weimar, summer 1899. The outline marks the part my page shows. There it is also flipped left to right.</span><button type="button" class="again" hidden>Play it again</button></figcaption></figure>
+<h2>Clearly flagged</h2>
+<p>I can’t say nobody warned me. I ordered the warning myself.</p>
+<p>On the evening of 9 September I was going through the texts with Claude, and five of them needed a decision. I settled all five in one message.</p>
+<div class="beside">
+<p>The first was <em>Zarathustra</em>, the book with my line in it. The copy I had found was a reworked one. An editor had modernised an old translation, and he said so on the title page: “Extensively modified by Bill Chapko.” Inside he asked people not to use it commercially without his permission, and that was enough for me to turn it down. We’d take a clean copy from somewhere else, I wrote. We never did, so <em>Zarathustra</em> isn’t in my Nietzsche.</p>
+<p>The last was her biography. Claude had told me it was a problem. “Include it, but tag it,” I wrote. I wanted it “clearly flagged.”</p>
+<p>This is what clearly flagged looks like. Under the answer there’s a line that says “6 passages retrieved.” You click on it, and next to the title of the book there’s a small chip that says “not published by him.” You rest the mouse on the chip and wait, and a box appears: “Assembled posthumously by his sister.” On a phone it never appears. And it’s wrong. She didn’t assemble that book, she wrote it. Her name is on the title page. In my bot it goes to the machine under a heading that says “your own writing.”</p>
+<figure class="flag"><div class="panel"><span class="sum">6 passages retrieved</span><span class="ttl">Förster-Nietzsche, The Young Nietzsche</span> <span class="yr">1912</span> <span class="chip">not published by him</span><span class="tip">Assembled posthumously by his sister</span></div><figcaption>The flag, with the mouse resting on it.</figcaption></figure>
+<div class="side"><figure class="scan"><div class="pg yn"><img src="img/young-nietzsche-1912.webp" width="716" height="1200" alt="Title page of The Young Nietzsche, 1912. The author is given as Frau Förster-Nietzsche."><svg class="pen" viewBox="0 0 300 10" preserveAspectRatio="none" aria-hidden="true"><path d="M2 6C38 3 92 7.4 150 4.6S248 5.6 298 3.4"/></svg></div><figcaption><em>The Young Nietzsche</em>, London, 1912. Its author’s name is on it.</figcaption></figure></div>
+<p>Claude typed that heading. It’s my bot, so I did it. In one message I sent away a man who had signed his changes, and I took a book that she had signed and put it in her brother’s mouth.</p>
+</div>
+<p>The machine was warned as well. Each of those six passages about the childhood home had a note next to the title, saying that his sister had put it together and that he hadn’t published it. The machine read the note six times and answered: That is true.</p>
+<p>The warning didn’t do much better with me. By December I had forgotten the whole thing, and when Claude told me that she was in there, it was news to me. And I shrugged. She carries a piece of him too, I said.</p>
+<p>Maybe that’s just me and my machine. So here is a judge.</p>
+<p>In November 2021 Christopher Pelkey was shot dead at a red light in Chandler, Arizona. When the man who shot him was sentenced, in May 2025, Pelkey’s sister had a statement to write, and the voice she kept hearing was her brother’s. He would forgive the man, she was sure of that. She couldn’t. So Stacey Wales wrote down what she believed he would say, and had an AI say it with his face and his voice. She hid nothing. The video starts by telling you that it’s a version of him “recreated through AI.” Later it calls itself “a true representation of who I was.”</p>
+<p>The family had asked for the maximum sentence. “I loved that AI,” the judge told them. “Thank you for that.” He knew what it was and who had made it. And then, about the sentence they wanted: “I didn’t hear him asking for the maximum sentence.”</p>
+<p><em>Him.</em> Christopher Pelkey had been dead for more than three years. The words were written by one of the people the judge was talking to.</p>
+<p>On 30 September 2026 an appeals court threw out the prison sentence. The video, it wrote, “erases the interpretive distance” between what a family believes a dead man would have said and what he thought himself. It had explained itself properly, and that didn’t help: “No disclaimer could cure that error.”</p>
+<p>There goes my tooltip. A disclaimer asks you to hold on to a fact while a face is talking to you, and nobody can do that for long.</p>
+<h2>Under the title</h2>
+<p>What I like about the ruling is what it leaves alone. There were real clips of Pelkey in the video, and those were fine. And nothing in it stops Stacey Wales from getting up in that courtroom and saying every line herself, which she has said she’s ready to do. All that had to go was her words in his mouth. (The state has asked Arizona’s Supreme Court to take the case. When I finished this, the court hadn’t answered.)</p>
+<p>Just before the video she had told the judge what she kept imagining. Her brother, she said, “would say everything I would absolutely never be able to say myself.”</p>
+<p>I don’t know a better explanation of the whole business. We give the dead the lines we can’t say in our own name. She needed someone who could forgive. Elisabeth needed a brother who was proud of her. I needed somebody who isn’t afraid.</p>
+<p>So there are three of us. Elisabeth hid it. I put it in a tooltip. Stacey Wales said it out loud at the start, and when that wasn’t enough she offered to stand up and read the lines herself. She is ahead of both of us.</p>
+<p>Now take the sweet letter, the one that nobody but Elisabeth can vouch for, and put her name at the bottom:</p>
+<blockquote class="letter signed"><p class="when">The same letter.</p><p class="txt">For a philosopher, a sister is an excellent philanthropic institution.</p><p class="sig">Elisabeth Förster-Nietzsche</p></blockquote>
+<p>It’s harmless. It’s even funny. Nothing was ever wrong with the sentence except the signature.</p>
+<p>So that’s the rule I got out of all this:</p>
+<p class="law">If you speak for the dead, sign your own name.</p>
+<p>A disclaimer tells you who isn’t talking. A signature tells you who is. The first one leaves the work to you, and you’ll forget. The second leaves it with somebody you can find and shout at.</p>
+<p>You’ll need this sooner than you think. There are already companies that take a dead person’s messages, photos and voice and sell you something that answers. It will be very good. It will say what it is, once, in small print. Ask who signs it.</p>
+<p>It works for the living, too. People keep asking whether a text was written by a machine. I’d ask whether anyone is willing to put their name under it. If nobody is, it’s slop, and it doesn’t matter who typed it.</p>
+<div class="beside">
+<p>And it isn’t even my rule. Zarathustra was a real man, a prophet from ancient Iran, and by 1883 he had been dead for well over two thousand years. As Nietzsche saw it, he was the one who had split the world into good and evil. Nietzsche dug him up, made him talk for four books, and had him take it all back. If that isn’t putting words in a dead man’s mouth, nothing is. Nobody calls it a forgery, and the reason is printed on the title page. The big letters say that Zarathustra spoke. Below them, smaller, it says who was talking: <em>Von Friedrich Nietzsche.</em></p>
+<div class="side"><figure class="scan"><div class="pg za"><img src="img/zarathustra-1883.webp" width="900" height="1338" alt="Title page of Thus Spoke Zarathustra, 1883. In the largest type: Also sprach Zarathustra. Below: Von Friedrich Nietzsche."><svg class="pen" viewBox="0 0 300 10" preserveAspectRatio="none" aria-hidden="true"><path d="M2 6C38 3 92 7.4 150 4.6S248 5.6 298 3.4"/></svg></div><figcaption><em>Thus Spoke Zarathustra</em>, Chemnitz, 1883. Zarathustra speaks and Nietzsche signs.</figcaption></figure></div>
+<p>He even wanted to be asked about it. “I have not been asked,” he writes, “and I should have been asked, what the name Zarathustra means in my mouth, of all mouths.” That’s in <em>Ecce Homo</em>, the book from the drawer.</p>
+<p>So the first time he ever talked to me, in the last row, he was doing it through a dead man, and his own name was on the cover. That’s the book I sent away.</p>
+</div>
+<p>My bot will say anything, because nothing can happen to it. Nietzsche put his name to what he said. That was the brave part, and it’s the only part I couldn’t install.</p>
+<h2>The sign on the door</h2>
+<p>She stays. I’m not going to scrub her out, and I’m not going to make him break character. The mask can stay on inside. The name goes on the door, and since my page doesn’t have one, I’m hanging it here.</p>
+<div class="door frame"><h3>ASK NIETZSCHE</h3><p>He isn’t here. He died in 1900.</p><p>What answers you is Claude, a language model, working from fourteen texts that I picked. Almost a third of the passages went through his sister’s hands. At least five of the letters to her can’t be found among his letters in the critical edition. One page he wanted in was destroyed, and the machine has the page it was meant to replace. <em>Zarathustra</em>, the book where he shows how this is done, isn’t in there. I was going to get a clean copy.</p></div>
+<p>This essay was made in much the same way. The life in it is mine, and so are the decisions, and I threw the first version out. The sentences are Claude’s. It says so right under the title. If that had slipped your mind by the time you got to the judge, now you know how he felt.</p>
+<p>Claude can write a sentence, but it can’t answer for one. I can. I’ve read every line of this. If one of them is wrong, don’t blame the machine, and leave Nietzsche out of it.</p>
+<p>You’ve been talking to</p>
+<p class="signed-by">Mahir Şahin</p>
+</div>
+<footer class="src"><h2>Sources</h2><ul><li>Schumacher’s visit and the funeral: Fritz Schumacher’s memoirs, in <em>Conversations with Nietzsche</em>, ed. Sander L. Gilman (Oxford, 1987), no. 81.</li><li>The sweet letter and the October letter: <em>Selected Letters of Friedrich Nietzsche</em>, ed. Oscar Levy, trans. Anthony M. Ludovici (1921), which is also what the bot uses. The draft: <a href='http://www.nietzschesource.org/#eKGWB/BVN-1887,968'>critical edition, 1887, no. 968</a>.</li><li>The forged letters and what Schlechta found: <a href='https://www.walterkaufmann.com/articles/1958_Review_Schlechta_and_Lea.pdf'>Walter Kaufmann’s 1958 review</a>.</li><li><em>Ecce Homo</em>’s years in the drawer and the two stories about the October letter: <a href='https://www.uma.es/nietzsche-seden/materiales/Ecce%20homo%20en%20el%20Archivo%20Nietzsche.pdf'>Antonio Morillas, Historia de una ocultación</a>. The printer and the telegrams: <a href='http://www.nietzschesource.org/#eKGWB/BVN-1888,1142'>no. 1142</a>, <a href='http://www.nietzschesource.org/#eKGWB/BVN-1888,1201'>no. 1201</a>, <a href='http://www.nietzschesource.org/#eKGWB/BVN-1889,1237'>no. 1237</a>.</li><li>Quotations from <em>Ecce Homo</em>: <a href='http://www.nietzschesource.org/#eKGWB/EH-Vorwort-1'>Preface 1</a>, <a href='http://www.nietzschesource.org/#eKGWB/EH-Weise-3'>Why I Am So Wise 3</a>, <a href='http://www.nietzschesource.org/#eKGWB/EH-Schicksal-3'>Why I Am a Destiny 3</a>. The destroyed page: <a href='https://vishvasa.github.io/english/prose/nietzsche/ecce_homo/16_NOTES/'>notes to the edition</a>.</li><li>The line about solitude: <a href='https://www.gutenberg.org/cache/epub/1998/pg1998.txt'><em>Thus Spoke Zarathustra</em></a>, first book, seventeenth speech.</li><li>Photograph: <a href='https://commons.wikimedia.org/wiki/File:Nietzsche_Olde_05.JPG'>Hans Olde, Wikimedia Commons</a>. Title page of 1883: <a href='https://commons.wikimedia.org/wiki/File:Also_sprach_Zarathustra.GIF'>Wikimedia Commons</a>. Title page of 1912: <a href='https://archive.org/details/youngnietzsche00fr'>Internet Archive</a>.</li><li>The court: <a href='https://www.courtlistener.com/opinion/10988169/state-v-horcasitas/'>State v. Horcasitas</a>, Arizona Court of Appeals, 30 September 2026. Stacey Wales in her own words: <a href='https://www.opb.org/article/2025/05/07/ai-used-to-make-video-of-deceased-victim-deliver-impact-statement-in-court/'>NPR and OPB</a>, <a href='https://www.404media.co/her-ai-generated-video-swayed-the-judge-the-court-said-it-carried-undue-emotional-weight/'>404 Media</a>. The petition to the Arizona Supreme Court: <a href='https://facesinthefootnotes.com/2026/12/04/christopher-pelkey-ai-video-arizona-supreme-court-november-2026-filings/'>Faces in the Footnotes</a>.</li><li>Products that answer for the dead: <a href='https://theconversation.com/how-grief-became-a-subscription-service-287412'>The Conversation</a>.</li><li>Elisabeth Förster-Nietzsche, the archive and Hitler: <a href='https://www.neh.gov/humanities/2012/julyaugust/feature/nietzsche-dead'>Humanities</a>, <a href='https://publikationen.klassik-stiftung.de/servlets/MCRFileNodeServlet/ksw_derivate_00001053/KSW_Broschuere_2024_Nietzsche-NS_e.pdf'>Klassik Stiftung Weimar</a>.</li><li>When Zarathustra lived is <a href='https://en.wikipedia.org/wiki/Zoroaster'>disputed</a>. Even by the latest estimate he had been dead for more than two thousand years by 1883.</li><li>The bot’s numbers come from its own database and logs, December 2026. Passages from the biography: his father 5/6, the childhood home 6/6, his school years 6/8, his love of music 6/6, his family’s expectations 4/6.</li><li>Translations from the German are Claude’s, except in the two letters taken from Levy’s edition.</li></ul></footer></article>
+</div>
+<script>
+(function () {
+  // The photograph: starts as the bot shows it, turns over, then opens up.
+  var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (still || !('IntersectionObserver' in window) || !Element.prototype.animate) return;
+  var MIRROR = 'translate(112.27%, -26.13%) scale(-1.969, 1.969)';
+  var CROP = 'translate(-12.27%, -26.13%) scale(1.969, 1.969)';
+  var FULL = 'translate(0%, 0%) scale(1, 1)';
+  var TIME = 5200;
+
+  document.querySelectorAll('.reveal').forEach(function (fig) {
+    var img = fig.querySelector('img');
+    var cover = [fig.querySelector('.wash'), fig.querySelector('.ui')];
+    var crop = fig.querySelector('.crop');
+    var again = fig.querySelector('.again');
+    var film = null, played = false;
+
+    function load() {
+      var o = { duration: TIME, fill: 'none' };
+      film = [img.animate([
+        { transform: MIRROR, offset: 0 },
+        { transform: MIRROR, offset: .24, easing: 'cubic-bezier(.65,0,.35,1)' },
+        { transform: CROP, offset: .42 },
+        { transform: CROP, offset: .5, easing: 'cubic-bezier(.6,0,.12,1)' },
+        { transform: FULL, offset: .9 },
+        { transform: FULL, offset: 1 }], o)];
+      cover.forEach(function (c) {
+        film.push(c.animate([{ opacity: 1, offset: 0 }, { opacity: 1, offset: .13 }, { opacity: 0, offset: .23 }, { opacity: 0, offset: 1 }], o));
+      });
+      film.push(crop.animate([{ opacity: 0, offset: 0 }, { opacity: 0, offset: .9 }, { opacity: 1, offset: 1 }], o));
+      film.forEach(function (a) { a.pause(); a.currentTime = 0; });
+    }
+    function run() { film.forEach(function (a) { a.play(); }); played = true; }
+
+    new IntersectionObserver(function (es, me) {
+      if (es.some(function (e) { return e.isIntersecting; }) && !film) { load(); me.disconnect(); }
+    }, { rootMargin: '500px 0px' }).observe(fig);
+
+    new IntersectionObserver(function (es, me) {
+      if (played || !es.some(function (e) { return e.isIntersecting; })) return;
+      if (!film) load();
+      run(); me.disconnect();
+    }, { threshold: .6 }).observe(fig.querySelector('.photo'));
+
+    again.hidden = false;
+    again.addEventListener('click', function () {
+      if (film) film.forEach(function (a) { a.cancel(); });
+      load(); run();
+    });
+  });
+})();
+</script>
+</body>
+</html>
